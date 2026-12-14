@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - web2</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/web2.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-shell">
+
+        <header class="app-header">
+            <nav class="app-nav">
+                <a class="app-brand" asp-area="" asp-page="/Index">
+                    <span class="app-brand-mark">✓</span>
+                    <span>web2</span>
+                </a>
+
+                <ul class="app-nav-links">
+                    <li>
+                        <a class="app-nav-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Index" ? "active" : "")"
+                           asp-area="" asp-page="/Index">Home</a>
+                    </li>
+                    <li>
+                        <a class="app-nav-link @(ViewContext.RouteData.Values["page"]?.ToString() == "/Privacy" ? "active" : "")"
+                           asp-area="" asp-page="/Privacy">Privacy</a>
+                    </li>
+                </ul>
+            </nav>
+        </header>
+
+        <main role="main" class="app-main">
+            @RenderBody()
+        </main>
+
+        <footer class="app-footer">
+            <div class="app-footer-inner">
+                <span>© @DateTime.Now.Year — web2</span>
+                <span class="app-footer-dot">·</span>
+                <a asp-area="" asp-page="/Privacy">Privacy</a>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
